@@ -1,46 +1,97 @@
 <!doctype html>
-<html class="landing" lang="en" manifest="cache.appcache">
+<html class="landing" lang="ru" manifest="cache.appcache">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>afterglow</title>
+    <meta name="theme-color" content="#070b13" />
+    <title>PS4 EXPLOIT — afterglow</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- Every run starts from here. The referrer guard in jb.js arms the chain
-         only when it was reached from this page, so that a browser restoring
-         its last session cannot re-run it unattended. -->
-    <div id="brand"><b>afterglow</b></div>
+    <!-- The run page must still be reached by a real navigation from here.
+         jb.js uses the referrer guard to prevent an unattended restored session. -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="meme.png" alt="PS4 EXPLOIT" />
+        <div class="brand-copy">
+          <span class="brand-name">afterglow</span>
+          <span class="brand-subtitle">PLAYSTATION 4 · WEB EXPLOIT</span>
+        </div>
+      </div>
+      <div class="top-status"><span class="status-dot"></span> ЛОКАЛЬНЫЙ РЕЖИМ</div>
+    </header>
 
-    <div class="shell">
-      <img class="meme" src="meme.png" alt="" />
+    <main class="shell">
+      <section class="intro">
+        <p class="eyebrow"><span></span> СИСТЕМНЫЙ ИНСТРУМЕНТ</p>
+        <h1>Подготовка <span>эксплойта</span></h1>
+        <p class="intro-copy">Выберите загрузчик и запустите цепочку на консоли PlayStation 4.</p>
+        <div class="firmware-line">
+          <span class="firmware-icon">PS4</span>
+          <span>Поддерживаемые прошивки</span>
+          <strong>12.00 — 14.02</strong>
+        </div>
+      </section>
 
-      <main class="panel">
-        <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
+      <section class="panel" aria-labelledby="payload-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">ШАГ 01 / КОНФИГУРАЦИЯ</p>
+            <h2 id="payload-title">Выберите загрузчик</h2>
+          </div>
+          <span class="step-number">01</span>
+        </div>
 
         <form class="pick" id="pick">
-          <label class="opt">
+          <label class="payload-card">
             <input type="radio" name="payload" value="hen" />
-            <span>ps4-hen</span>
+            <span class="radio-mark"></span>
+            <span class="payload-copy">
+              <strong>ps4-hen</strong>
+              <small>Лёгкий homebrew enabler</small>
+            </span>
+            <span class="payload-tag">HEN</span>
           </label>
-          <label class="opt">
+
+          <label class="payload-card">
             <input type="radio" name="payload" value="goldhen" checked />
-            <span>GoldHEN</span>
+            <span class="radio-mark"></span>
+            <span class="payload-copy">
+              <strong>GoldHEN</strong>
+              <small>Расширенный набор функций</small>
+            </span>
+            <span class="payload-tag gold">GOLD</span>
           </label>
 
-          <label class="opt opt-auto">
-            <input type="checkbox" id="auto" />
-            <span>autostart</span>
-          </label>
+          <div class="options-row">
+            <label class="auto-option" for="auto">
+              <input type="checkbox" id="auto" />
+              <span class="switch"></span>
+              <span><strong>Автозапуск</strong><small>Старт через 5 секунд</small></span>
+            </label>
+            <span class="safe-note"><span class="safe-dot"></span> Ручной запуск доступен</span>
+          </div>
 
-          <button class="btn" type="submit">start</button>
-          <p class="count" id="count"></p>
-          <p class="count" id="cache" aria-live="polite"></p>
+          <button class="btn" type="submit">
+            <span>ЗАПУСТИТЬ ЭКСПЛОЙТ</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="count" id="count" aria-live="polite"></p>
+          <p class="cache-note" id="cache" aria-live="polite"></p>
         </form>
-      </main>
-    </div>
+        <div class="panel-footer"><span class="footer-lock">◆</span> Запуск выполняется в браузере PS4</div>
+      </section>
 
-    <p class="byline">by well0nez/m0zz</p>
+      <section class="notice-row">
+        <span class="notice-icon">i</span>
+        <p><strong>Перед запуском</strong> Закройте приложения и сохраните важные данные. Эксплойт может завершиться неудачно — это нормально, попробуйте повторить запуск.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AFTERGLOW <i>·</i> COMMUNITY PROJECT</span>
+      <span>PS4 <i>·</i> 12.00—14.02</span>
+    </footer>
     <script src="launch.js"></script>
   </body>
 </html>
